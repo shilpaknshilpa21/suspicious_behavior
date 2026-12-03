@@ -1,83 +1,95 @@
-# Suspicious Behaviour Detection Using Computer Vision and Pose-Based Action Analysis
+# Multimodal Surveillance Framework for Suspicious Behaviour Detection
 
-## Overview
+**An AI-powered video surveillance system that identifies potentially suspicious or theft-like activities using computer vision, pose estimation, and rule-based intent reasoning.**
 
-Suspicious Behaviour Detection is a video-based surveillance system designed to identify potentially suspicious human activities from video footage using **Computer Vision, Human Pose Estimation, and Rule-Based Intent Reasoning**.
 
-The system analyzes uploaded video clips frame by frame, detects people, recognizes their actions using body pose information, and aggregates the detected actions to infer whether the observed behaviour may be suspicious.
 
-Based on the final analysis, the system generates an **automated alert** and produces an **annotated video** displaying detected individuals and their corresponding action labels.
+##  Project Overview
 
-The goal is to support surveillance monitoring by providing an additional layer of automated behavioural analysis rather than relying entirely on manual video inspection.
+Traditional surveillance systems depend heavily on continuous human monitoring, making it difficult to identify subtle suspicious activities such as concealment gestures and repeated hand-to-body interactions.
 
-## Key Features
+This project introduces a **Multimodal Surveillance Framework** that analyzes human movements and behavioural patterns over time to distinguish normal activities from potentially suspicious behaviour.
 
-- **Video Upload:** Upload video footage through a Flask-based web interface.
-- **Human Detection:** Detect people in video frames using the Histogram of Oriented Gradients (HOG) person detector.
-- **Pose-Based Action Recognition:** Analyze human body landmarks using MediaPipe Pose to identify actions.
-- **Frame-Level Analysis:** Process video frames individually and collect recognized actions throughout the video.
-- **Behaviour Aggregation:** Combine detected actions to understand the overall sequence of activities.
-- **Intent Reasoning:** Apply rule-based reasoning to interpret aggregated actions and determine a behaviour category.
-- **Automated Alert Generation:** Generate descriptive alerts based on the final behaviour classification.
-- **Video Annotation:** Display bounding boxes and action labels on the processed video.
-- **Processed Video Output:** View the annotated video through the web application.
+The system combines **OpenCV-based person detection, MediaPipe pose estimation, and rule-based behavioural reasoning** to analyze video footage and generate visual and audio alerts when suspicious activity is identified.
 
-## System Architecture and Workflow
 
-The system follows a multi-stage processing pipeline:
 
-### 1. Video Input
+##  Key Features
 
-Users upload surveillance footage through the **Flask web application**. The uploaded video is stored and passed to the video analysis pipeline.
+- **Human Detection:** Detects individuals in video frames using **HOG (Histogram of Oriented Gradients)** and **SVM (Support Vector Machine)**.
+- **Pose Estimation:** Extracts human skeletal landmarks using **MediaPipe**.
+- **Action Recognition:** Analyzes body movements and identifies suspicious micro-actions.
+- **Intent Reasoning:** Evaluates sequences of actions using lightweight rule-based logic.
+- **Behaviour Classification:** Classifies activities into **Normal Behaviour** and **Theft-Suspected Behaviour**.
+- **Visual Alerts:** Displays bounding boxes, action labels, and warning messages.
+- **Audio Alerts:** Generates an alarm beep when suspicious behaviour is detected.
+- **Web Interface:** Provides a **Flask-based interface** for video submission and result visualization.
 
-### 2. Human Detection Using HOG
 
-The **Histogram of Oriented Gradients (HOG)** technique is used for human detection.
 
-- Extracts gradient and edge information from image regions.
-- Uses the HOG-based person detector to identify human subjects.
-- Returns bounding-box coordinates around detected individuals.
+## System Architecture
 
-This helps identify where people are present in the video frames.
+The system follows a **five-stage processing pipeline**:
 
-### 3. Human Pose Estimation and Action Recognition
+1. **Video Acquisition and Preprocessing**
+2. **Person Detection**
+3. **Pose-Based Action Recognition**
+4. **Intent Reasoning and Behaviour Classification**
+5. **Alert Generation and Visualization**
 
-**MediaPipe Pose** is used to analyze human body posture and movement.
 
-- Extracts human body landmarks.
-- Examines the spatial relationships between body keypoints.
-- Uses pose information to classify frame-level actions through the `PoseActionDetector` module.
 
-This provides additional behavioural information beyond simply detecting the presence of a person.
+## Methodology
 
-### 4. Frame-Level Action Aggregation
+### **1. Video Acquisition and Preprocessing**
 
-Actions identified across individual frames are collected into a sequence.
+- Accepts video input through the **web interface**.
+- Extracts video frames using **OpenCV**.
+- Prepares frames for subsequent detection and behavioural analysis.
 
-Instead of making a final decision from a single frame, the system considers the accumulated action information across the video.
+### **2. Person Detection Using HOG and SVM**
 
-This helps provide context for subsequent behaviour analysis.
+- Uses the **Histogram of Oriented Gradients (HOG)** descriptor to extract gradient-based features.
+- Uses a **Support Vector Machine (SVM)** classifier to identify human regions.
+- Generates **bounding boxes** around detected individuals.
+- Focuses subsequent processing on detected human regions.
 
-### 5. Intent Reasoning
+### **3. Pose-Based Action Recognition**
 
-The collected actions are passed to a **Rule-Based Intent Reasoning Module**.
+- Uses **MediaPipe** for human pose estimation.
+- Extracts **skeletal keypoints** representing important body joints, including wrists, arms, and torso.
+- Analyzes spatial positions and movement patterns.
 
-The `decide_intent()` function analyzes the action sequence and determines a behaviour category along with supporting information.
+**Suspicious movements analyzed include:**
 
-This stage connects individual action predictions to a broader behavioural interpretation.
+- **Hand-to-pocket transitions**
+- **Repeated hand-to-body interactions**
+- **Concealment-like movements**
+- **Irregular hand movements near the torso**
+- **Unusual movement patterns**
 
-### 6. Automated Alert Generation
+### 4. Intent Reasoning and Behaviour Classification
 
-The final behaviour category and its associated information are passed to the alert generation module.
+The system uses a **lightweight rule-based reasoning engine** to evaluate sequences of detected actions.
 
-The `generate_alert()` function creates a descriptive alert based on the analysis result.
+Instead of making decisions from individual frames, it accumulates **behavioural evidence over time**.
 
-### 7. Video Annotation and Output
+The system identifies two behavioural states:
 
-The system annotates the processed video with:
+- **Normal Behaviour:** No sufficient suspicious pattern is identified.
+- **Theft-Suspected Behaviour:** A sequence of movements satisfies the suspicious-behaviour conditions.
 
-- **Human Detection Bounding Boxes**
-- **Frame-Level Action Labels**
-- **Behaviour Analysis Results**
+This approach helps distinguish ordinary movements from potentially suspicious activities.
 
-The processed video and generated alert are then presented through the Flask web application.
+### **5. Alert Generation and Visualization**
+
+The final classification is communicated through the **web interface**.
+
+- Displays **bounding boxes** around detected individuals.
+- Shows **action labels and behavioural status**.
+- Generates a **visual warning** when suspicious behaviour is detected.
+- Triggers an **audio beep** to draw attention.
+- Displays normal activity without unnecessary alerts.
+<img width="371" height="355" alt="image" src="https://github.com/user-attachments/assets/bce1f485-a297-4ff8-a238-d507dcefd792" />
+
+**System Output:** The screenshot illustrates the web-based interface of the Suspicious Behaviour Detection System, showing how uploaded video footage is processed to identify potentially suspicious activities. The system highlights detected individuals, displays behavioural analysis results, and generates visual alerts for theft-suspected actions.
